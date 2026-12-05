@@ -39,7 +39,6 @@ header {
   justify-content: space-between;
   padding: 14px 24px;
   gap: 20px;
-  flex-wrap: wrap;
 }
 .logo {
   display: flex;
@@ -71,13 +70,14 @@ header {
   font-size: 1.1rem;
   margin-bottom: 8px;
 }
+
+/* Desktop nav */
 nav ul {
   list-style: none;
   display: flex;
-  gap: 6px;
+  gap: 4px;
   margin: 0;
   padding: 0;
-  flex-wrap: wrap;
   align-items: center;
 }
 nav a {
@@ -87,6 +87,7 @@ nav a {
   border-radius: 8px;
   font-size: 0.95rem;
   transition: background 0.15s;
+  white-space: nowrap;
 }
 nav a:hover, nav a[aria-current="page"] { background: rgba(255,255,255,0.12); }
 nav a.cta {
@@ -95,6 +96,18 @@ nav a.cta {
   padding: 9px 18px;
 }
 nav a.cta:hover { background: #c53030; }
+
+/* Mobile menu toggle */
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 1.6rem;
+  cursor: pointer;
+  padding: 8px;
+  line-height: 1;
+}
 
 /* Hero */
 .hero {
@@ -258,8 +271,27 @@ footer a:hover { text-decoration: underline; }
 .pay-card h3 { margin: 0 0 8px; color: var(--navy); }
 .pay-card .amount { font-size: 1.4rem; font-weight: 700; color: var(--blue); margin: 8px 0; }
 
-@media (max-width: 640px) {
-  .btn-secondary { margin-left: 0; margin-top: 12px; display: block; }
-  #nav .wrap { flex-direction: column; align-items: flex-start; }
-  nav ul { width: 100%; }
+/* Mobile */
+@media (max-width: 860px) {
+  .menu-toggle { display: block; }
+  nav ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--navy);
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px 20px 20px;
+    gap: 4px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+  }
+  nav ul.open { display: flex; }
+  nav a {
+    padding: 12px 16px;
+    border-radius: 8px;
+  }
+  nav a.cta { text-align: center; margin-top: 8px; }
+  .btn-secondary { margin-left: 0; margin-top: 12px; display: inline-block; }
 }
