@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register a Team | Winter Cup 2027</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-page="register">
+  <header><div id="nav"></div></header>
+  <main>
+    <div class="wrap">
+      <div class="card">
+        <h1>Register a Team</h1>
+        <p data-status></p>
+        <p>Team entry fee: <strong data-fee></strong></p>
+        <form data-formsubmit data-next="pay.html">
+          <label>Team name <input name="Team name" required></label>
+          <label>Coach name <input name="Coach name" required></label>
+          <label>Email <input type="email" name="Email" required></label>
+          <label>Phone <input type="tel" name="Phone"></label>
+          <label>Number of players <input type="number" name="Players" min="1"></label>
+          <button type="submit">Continue to Payment</button>
+          <p class="formmsg" hidden></p>
+        </form>
+      </div>
+    </div>
+  </main>
+  <footer><div id="foot"></div></footer>
+  <script src="assets/site.js"></script>
+</body>
+</html>
