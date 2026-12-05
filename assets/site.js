@@ -26,11 +26,11 @@ const CONFIG = {
   const links = [["index.html", "Home", "home"], ["index.html#info", "Event info", "info"], ["rules.html", "Rules", "rules"],
     ["waiver.html", "Waiver", "waiver"], ["pay.html", "Pay / Sponsor", "pay"], ["contact.html", "Contact", "contact"], ["register.html", "Register a team", "register"]];
   const nav = document.getElementById("nav");
-  if (nav) nav.innerHTML = `<div class="wrap"><a class="logo" href="index.html"><img src="assets/wintercup-badge.png" alt="Winter Cup ${CONFIG.year} logo"><span>WINTER CUP ${CONFIG.year}<small>Refine the Future Foundation</small></span></a>
+  if (nav) nav.innerHTML = `<div class="wrap"><a class="logo" href="index.html"><span class="logo-mark">R</span><span>WINTER CUP ${CONFIG.year}<small>Refine the Future Foundation</small></span></a>
     <ul>${links.map(([h, t, k]) => `<li><a href="${h}" ${k === page ? 'aria-current="page"' : ""} ${k === "register" ? 'class="cta"' : ""}>${t}</a></li>`).join("")}</ul></div>`;
   const foot = document.getElementById("foot");
   if (foot) foot.innerHTML = `<div class="wrap">
-    <div><img src="assets/wintercup-horizontal-dark.png" alt="Refine the Future Winter Cup ${CONFIG.year}"><p style="margin-top:14px">Every kid deserves a place on the field. All registration proceeds go to the Refine the Future Foundation, a 501(c)(3) nonprofit.</p></div>
+    <div><div class="footer-brand"><span class="logo-mark">R</span> <strong>Refine the Future</strong> Foundation</div><p style="margin-top:14px">Every kid deserves a place on the field. All registration proceeds go to the Refine the Future Foundation, a 501(c)(3) nonprofit.</p></div>
     <div><h4>Venue</h4><p>KC Sports Facility<br>11301 W 88th St<br>Overland Park, KS 66214<br><a href="https://kcsportsfacility.com/">kcsportsfacility.com</a></p></div>
     <div><h4>Contact</h4><p><a href="contact.html">Contact form</a><br><a href="mailto:${CONFIG.formEmail}">${CONFIG.formEmail}</a><br>913-228-2839</p><p><a href="https://refinethefuture.com/">refinethefuture.com</a><br><a href="${CONFIG.pay.donate}" target="_blank" rel="noopener">Donate to the foundation</a><br><a href="https://refinesoccer.com/kansas-city" target="_blank" rel="noopener">Refine Soccer Kansas City</a><br><a href="https://www.instagram.com/refinethefuture/" target="_blank" rel="noopener">Instagram @refinethefuture</a></p></div>
     <div class="base">© ${CONFIG.year} Refine the Future Foundation · Hosted at KC Sports Facility with <a href="https://refinesoccer.com/kansas-city" target="_blank" rel="noopener">Refine Soccer Kansas City</a></div></div>`;
