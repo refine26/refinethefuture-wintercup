@@ -5,14 +5,16 @@ const CONFIG = {
   // All registration and waiver forms are emailed here (via FormSubmit.co)
   formEmail: "info@kcsportsfacility.com",
 
-  // Paste your payment links (Stripe Payment Link, Square, PayPal, etc.)
-  // Leave "" to show "payment link coming soon"
+  // PayPal business account for payments (Giving Fund / charity)
+  paypalEmail: "info@refinethefuture.com",
+
+  // Payment links — auto-generated from PayPal email below, or override with hosted button URLs
   pay: {
-    teamEarly:    "",  // $100 team entry (through Jan 15)
-    teamRegular: "",  // $110 team entry (Jan 16–22)
-    sponsorTeam: "",  // $100 Sponsor-a-Team
-    banner:      "",  // $250 field banner (tournament weekend)
-    donate:      "https://refinethefuture.com/#donate"   // general donation page
+    teamEarly:    "",  // filled dynamically
+    teamRegular: "",  // filled dynamically
+    sponsorTeam: "",  // filled dynamically
+    banner:      "",  // filled dynamically
+    donate:      ""   // filled dynamically
   },
 
   earlyBirdEnds: new Date(2027, 0, 15, 23, 59, 59),  // Jan 15, 2027
@@ -20,6 +22,17 @@ const CONFIG = {
   year: 2027
 };
 /* ============================================================ */
+
+// Build PayPal donate links from the business email
+(function buildPayPalLinks() {
+  const email = encodeURIComponent(CONFIG.paypalEmail);
+  const base = "https://www.paypal.com/donate";
+  CONFIG.pay.teamEarly = `${base}?business=${email}&amount=100&currency_code=USD&item_name=Winter+Cup+2027+Team+Entry+(Early+Bird)&no_recurring=1`;
+  CONFIG.pay.teamRegular = `${base}?business=${email}&amount=110&currency_code=USD&item_name=Winter+Cup+2027+Team+Entry&no_recurring=1`;
+  CONFIG.pay.sponsorTeam = `${base}?business=${email}&amount=100&currency_code=USD&item_name=Winter+Cup+2027+Sponsor+a+Team&no_recurring=1`;
+  CONFIG.pay.banner = `${base}?business=${email}&amount=250&currency_code=USD&item_name=Winter+Cup+2027+Field+Banner&no_recurring=1`;
+  CONFIG.pay.donate = `${base}?business=${email}&currency_code=USD&item_name=Donation+to+Refine+the+Future+Foundation&no_recurring=0`;
+})();
 
 {
   const page = document.body.dataset.page || "";
