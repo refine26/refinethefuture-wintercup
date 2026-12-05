@@ -49,9 +49,28 @@ header {
   color: white;
   flex-shrink: 0;
 }
-.logo img { height: 44px; width: auto; }
+.logo-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: #2563eb;
+  color: white;
+  font-weight: 700;
+  font-size: 1.35rem;
+  border-radius: 9px;
+  flex-shrink: 0;
+}
 .logo span { font-weight: 700; font-size: 1.15rem; letter-spacing: 0.02em; }
 .logo small { display: block; font-weight: 400; font-size: 0.72rem; opacity: 0.85; }
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
 nav ul {
   list-style: none;
   display: flex;
@@ -211,7 +230,6 @@ footer .wrap {
   gap: 32px;
 }
 footer h4 { margin: 0 0 12px; font-size: 1rem; }
-footer img { max-width: 160px; height: auto; }
 footer a { color: #90cdf4; text-decoration: none; }
 footer a:hover { text-decoration: underline; }
 .base {
