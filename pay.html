@@ -11,15 +11,37 @@
   <main>
     <div class="wrap">
       <div class="card">
-        <h1>Pay / Sponsor</h1>
-        <p>Payment links will be available here once configured in the site settings.</p>
-        <ul>
-          <li>Team Early Bird ($100): <span id="pay-early"></span></li>
-          <li>Team Regular ($110): <span id="pay-regular"></span></li>
-          <li>Sponsor a Team ($100): <span id="pay-sponsor"></span></li>
-          <li>Field Banner ($250): <span id="pay-banner"></span></li>
-          <li><a href="https://refinethefuture.com/#donate" target="_blank">Donate to the Foundation</a></li>
-        </ul>
+        <h1>Pay & Support</h1>
+        <p>All payments go through PayPal and support the Refine the Future Foundation (501(c)(3)).</p>
+
+        <div class="pay-grid">
+          <div class="pay-card">
+            <h3>Team Entry</h3>
+            <div class="amount" data-fee></div>
+            <p data-status></p>
+            <div id="pay-team"></div>
+          </div>
+          <div class="pay-card">
+            <h3>Sponsor a Team</h3>
+            <div class="amount">$100</div>
+            <p>Help a team participate</p>
+            <div id="pay-sponsor"></div>
+          </div>
+          <div class="pay-card">
+            <h3>Field Banner</h3>
+            <div class="amount">$250</div>
+            <p>Tournament weekend</p>
+            <div id="pay-banner"></div>
+          </div>
+          <div class="pay-card">
+            <h3>General Donation</h3>
+            <div class="amount">Any amount</div>
+            <p>Support the foundation</p>
+            <div id="pay-donate"></div>
+          </div>
+        </div>
+
+        <p style="margin-top:32px;font-size:0.9rem;color:#718096;">Payments are processed securely by PayPal. For PayPal Giving Fund, use the official donate buttons from your PayPal account.</p>
       </div>
     </div>
   </main>
@@ -27,15 +49,20 @@
   <script src="assets/site.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      const set = (id, url, label) => {
-        const el = document.getElementById(id);
-        if (el) el.innerHTML = url ? `<a href="${url}" target="_blank">${label}</a>` : 'Payment link coming soon';
-      };
       const p = window.WC?.CONFIG?.pay || {};
-      set('pay-early', p.teamEarly, 'Pay early bird');
-      set('pay-regular', p.teamRegular, 'Pay regular');
-      set('pay-sponsor', p.sponsorTeam, 'Sponsor a team');
-      set('pay-banner', p.banner, 'Purchase banner');
+      const make = (id, url, label) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (url && url.startsWith('http')) {
+          el.innerHTML = `<a href="${url}" target="_blank" rel="noopener" class="btn">${label}</a>`;
+        } else {
+          el.innerHTML = `<span style="color:#718096;font-size:0.9rem;">PayPal link coming soon</span>`;
+        }
+      };
+      make('pay-team', window.WC?.status === 'early' ? p.teamEarly : p.teamRegular, 'Pay with PayPal');
+      make('pay-sponsor', p.sponsorTeam, 'Sponsor via PayPal');
+      make('pay-banner', p.banner, 'Buy Banner');
+      make('pay-donate', p.donate, 'Donate');
     });
   </script>
 </body>
