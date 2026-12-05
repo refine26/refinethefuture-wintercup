@@ -39,8 +39,20 @@ const CONFIG = {
   const links = [["index.html", "Home", "home"], ["index.html#info", "Event info", "info"], ["rules.html", "Rules", "rules"],
     ["waiver.html", "Waiver", "waiver"], ["pay.html", "Pay / Sponsor", "pay"], ["contact.html", "Contact", "contact"], ["register.html", "Register a team", "register"]];
   const nav = document.getElementById("nav");
-  if (nav) nav.innerHTML = `<div class="wrap"><a class="logo" href="index.html"><span class="logo-mark">R</span><span>WINTER CUP ${CONFIG.year}<small>Refine the Future Foundation</small></span></a>
-    <ul>${links.map(([h, t, k]) => `<li><a href="${h}" ${k === page ? 'aria-current="page"' : ""} ${k === "register" ? 'class="cta"' : ""}>${t}</a></li>`).join("")}</ul></div>`;
+  if (nav) {
+    nav.innerHTML = `<div class="wrap"><a class="logo" href="index.html"><span class="logo-mark">R</span><span>WINTER CUP ${CONFIG.year}<small>Refine the Future Foundation</small></span></a>
+      <button class="menu-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+      <ul id="nav-menu">${links.map(([h, t, k]) => `<li><a href="${h}" ${k === page ? 'aria-current="page"' : ""} ${k === "register" ? 'class="cta"' : ""}>${t}</a></li>`).join("")}</ul></div>`;
+    const toggle = nav.querySelector(".menu-toggle");
+    const menu = nav.querySelector("#nav-menu");
+    if (toggle && menu) {
+      toggle.addEventListener("click", () => {
+        const open = menu.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", open);
+        toggle.textContent = open ? "✕" : "☰";
+      });
+    }
+  }
   const foot = document.getElementById("foot");
   if (foot) foot.innerHTML = `<div class="wrap">
     <div><div class="footer-brand"><span class="logo-mark">R</span> <strong>Refine the Future</strong> Foundation</div><p style="margin-top:14px">Every kid deserves a place on the field. All registration proceeds go to the Refine the Future Foundation, a 501(c)(3) nonprofit.</p></div>
