@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Winter Cup 2027 | Refine the Future Foundation</title>
   <link rel="stylesheet" href="assets/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body data-page="home">
   <header>
@@ -14,12 +16,14 @@
   <section class="hero">
     <div class="snow"></div>
     <div class="wrap">
+      <div class="status-pill" data-status></div>
       <h1>Winter Cup 2027</h1>
       <p class="tagline">Every kid deserves a place on the field.</p>
-      <div class="status-pill" data-status></div>
       <p class="fee">Team entry fee: <strong data-fee></strong></p>
-      <a href="register.html" class="btn">Register a Team</a>
-      <a href="pay.html" class="btn btn-secondary">Sponsor or Donate</a>
+      <div class="btn-row">
+        <a href="register.html" class="btn">Register a Team</a>
+        <a href="pay.html" class="btn btn-secondary">Sponsor or Donate</a>
+      </div>
     </div>
   </section>
 
@@ -27,13 +31,13 @@
     <div class="wrap">
       <section id="info" class="card">
         <h2>Event Information</h2>
-        <p>Join us for the Winter Cup hosted at KC Sports Facility in Overland Park, KS. All registration proceeds support the Refine the Future Foundation, a 501(c)(3) nonprofit.</p>
+        <p>Hosted at KC Sports Facility in Overland Park, KS. All registration proceeds support the Refine the Future Foundation, a 501(c)(3) nonprofit.</p>
         <ul class="pricing">
-          <li data-stage="early">Early bird pricing: <strong>$100</strong> through January 15, 2027</li>
-          <li data-stage="regular">Regular pricing: <strong>$110</strong> until January 22, 2027</li>
-          <li data-stage="closed">Registration is closed</li>
+          <li data-stage="early"><span>Early bird pricing</span><strong>$100 through January 15</strong></li>
+          <li data-stage="regular"><span>Regular pricing</span><strong>$110 until January 22</strong></li>
+          <li data-stage="closed"><span>Registration</span><strong>Closed</strong></li>
         </ul>
-        <p>Venue: KC Sports Facility &middot; 11301 W 88th St, Overland Park, KS 66214</p>
+        <p style="margin:0;color:#64748b;">KC Sports Facility · 11301 W 88th St, Overland Park, KS 66214</p>
       </section>
     </div>
   </main>
