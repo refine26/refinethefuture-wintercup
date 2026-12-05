@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pay / Sponsor | Winter Cup 2027</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-page="pay">
+  <header><div id="nav"></div></header>
+  <main>
+    <div class="wrap">
+      <div class="card">
+        <h1>Pay / Sponsor</h1>
+        <p>Payment links will be available here once configured in the site settings.</p>
+        <ul>
+          <li>Team Early Bird ($100): <span id="pay-early"></span></li>
+          <li>Team Regular ($110): <span id="pay-regular"></span></li>
+          <li>Sponsor a Team ($100): <span id="pay-sponsor"></span></li>
+          <li>Field Banner ($250): <span id="pay-banner"></span></li>
+          <li><a href="https://refinethefuture.com/#donate" target="_blank">Donate to the Foundation</a></li>
+        </ul>
+      </div>
+    </div>
+  </main>
+  <footer><div id="foot"></div></footer>
+  <script src="assets/site.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const set = (id, url, label) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = url ? `<a href="${url}" target="_blank">${label}</a>` : 'Payment link coming soon';
+      };
+      const p = window.WC?.CONFIG?.pay || {};
+      set('pay-early', p.teamEarly, 'Pay early bird');
+      set('pay-regular', p.teamRegular, 'Pay regular');
+      set('pay-sponsor', p.sponsorTeam, 'Sponsor a team');
+      set('pay-banner', p.banner, 'Purchase banner');
+    });
+  </script>
+</body>
+</html>
